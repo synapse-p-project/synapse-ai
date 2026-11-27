@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.gguf
+*.log
+*.zip
+*.apk
+*.db
+KakaoTalk_*.txt
+kakao-llm-test*.json
+diagnostics/private/

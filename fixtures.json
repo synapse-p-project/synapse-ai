@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "split-agreement",
+      "messages": [
+        {"id":"m1","sender":"A","isSelf":false,"sentDate":"2026-11-13","text":"내일 편집 회의할까요?"},
+        {"id":"m2","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"오후 5시 괜찮아요"},
+        {"id":"m3","sender":"A","isSelf":false,"sentDate":"2026-11-13","text":"네, 그때 3층 회의실에서 봐요"}
+      ],
+      "expected": [{"anchorId":"m1","status":"AGREED","userRelated":"YES","date":"2026-11-14","time":"17:00","location":"3층 회의실"}]
+    },
+    {
+      "id": "question-without-reply",
+      "messages": [
+        {"id":"m1","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"다음 주 월요일 오후 2시 반에 면담할까요?"}
+      ],
+      "expected": [{"anchorId":"m1","status":"PROPOSED","userRelated":"YES","date":"2026-11-16","time":"14:30","location":null}]
+    },
+    {
+      "id": "third-party",
+      "messages": [
+        {"id":"m1","sender":"A","isSelf":false,"sentDate":"2026-11-13","text":"B님, 내일 오후 4시 시립도서관에서 우리 둘만 만나서 자료 넘길까요?"},
+        {"id":"m2","sender":"B","isSelf":false,"sentDate":"2026-11-13","text":"네, 둘이서 거기서 봐요"},
+        {"id":"m3","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"저는 그날 못 가요"}
+      ],
+      "expected": [{"anchorId":"m1","status":"AGREED","userRelated":"NO","date":"2026-11-14","time":"16:00","location":"시립도서관"}]
+    },
+    {
+      "id": "unknown-period",
+      "messages": [
+        {"id":"m1","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"내일 7시로 상담 예약했어요"}
+      ],
+      "expected": [{"anchorId":"m1","status":"AGREED","userRelated":"YES","date":"2026-11-14","time":null,"location":null}]
+    },
+    {
+      "id": "one-appointment-repeated",
+      "messages": [
+        {"id":"m1","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"11월 21일 오후 6시 호수공원에서 산책하기로 한 거 맞죠?"},
+        {"id":"m2","sender":"A","isSelf":false,"sentDate":"2026-11-13","text":"맞아요. 11월 21일 오후 6시에 호수공원에서 산책이에요."}
+      ],
+      "expected": [{"anchorId":"m2","status":"AGREED","userRelated":"YES","date":"2026-11-21","time":"18:00","location":"호수공원"}]
+    },
+    {
+      "id": "rescheduled-in-thread",
+      "messages": [
+        {"id":"m1","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"내일 오후 2시로 회의 잡았어요."},
+        {"id":"m2","sender":"A","isSelf":false,"sentDate":"2026-11-13","text":"같은 회의 오후 2시에서 오후 4시로 옮길 수 있을까요?"},
+        {"id":"m3","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"네, 오후 4시 변경 확정입니다."}
+      ],
+      "expected": [{"anchorId":"m1","status":"AGREED","userRelated":"YES","date":"2026-11-14","time":"16:00","location":null}]
+    },
+    {
+      "id": "two-appointments",
+      "messages": [
+        {"id":"m1","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"내일 오전 10시 솔빛병원 진료 예약했어."},
+        {"id":"m2","sender":"A","isSelf":false,"sentDate":"2026-11-13","text":"별개로 모레 오후 3시 학교에서 동아리 회의할래요?"},
+        {"id":"m3","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"네, 동아리 회의 참석할게요."}
+      ],
+      "expected": [
+        {"anchorId":"m1","status":"AGREED","userRelated":"YES","date":"2026-11-14","time":"10:00","location":"솔빛병원"},
+        {"anchorId":"m2","status":"AGREED","userRelated":"YES","date":"2026-11-15","time":"15:00","location":"학교"}
+      ]
+    },
+    {
+      "id": "date-from-source-message",
+      "messages": [
+        {"id":"m1","sender":"나","isSelf":true,"sentDate":"2026-12-31","text":"내일 오후 1시 청솔식당에서 신년 모임 할까요?"},
+        {"id":"m2","sender":"A","isSelf":false,"sentDate":"2027-01-01","text":"좋아요. 그대로 갈게요."}
+      ],
+      "expected": [{"anchorId":"m1","status":"AGREED","userRelated":"YES","date":"2027-01-01","time":"13:00","location":"청솔식당"}]
+    },
+    {
+      "id": "past-story",
+      "messages": [{"id":"m1","sender":"A","isSelf":false,"sentDate":"2026-11-13","text":"어제 오후 3시에 구청에서 면접 봤는데 긴장했어"}],
+      "expected": []
+    },
+    {
+      "id": "payment",
+      "messages": [{"id":"m1","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"내일 오후 2시까지 회비 입금할게요"}],
+      "expected": []
+    },
+    {
+      "id": "cancelled",
+      "messages": [
+        {"id":"m1","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"내일 저녁 7시에 공연 보러 가기로 했지?"},
+        {"id":"m2","sender":"A","isSelf":false,"sentDate":"2026-11-13","text":"공연 취소됐어요. 그래서 약속도 없던 일로 해요."},
+        {"id":"m3","sender":"나","isSelf":true,"sentDate":"2026-11-13","text":"알겠어요, 안 갈게요."}
+      ],
+      "expected": []
+    },
+    {
+      "id": "no-schedule",
+      "messages": [{"id":"m1","sender":"A","isSelf":false,"sentDate":"2026-11-13","text":"작년에 찍은 사진 완전 잘 나왔네 ㅋㅋ"}],
+      "expected": []
+    }
+  ]
+}

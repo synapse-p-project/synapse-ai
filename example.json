@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "messages": [
+    {"id":"m1","sender":"A","isSelf":false,"sentDate":"2026-11-17","text":"내일 오후 2시에 기획 회의할까요?"},
+    {"id":"m2","sender":"나","isSelf":true,"sentDate":"2026-11-17","text":"네, 좋아요. 4층 회의실에서 봐요."}
+  ]
+}
