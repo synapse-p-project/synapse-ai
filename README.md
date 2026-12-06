@@ -1,5 +1,7 @@
 # Synapse AI
 
+[쓰윽 1.4 Android 온디바이스 AI 소스와 연동 안내](android/on-device/README.md)
+
 카카오톡 대화에서 일정 후보를 추출하는 AI 시제품입니다. 카카오톡 내보내기 TXT를 PC에서 열어 분석하고, 일정 후보와 판단 근거를 검토할 수 있습니다.
 
 ```text
